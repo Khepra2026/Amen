@@ -1,26 +1,92 @@
-# NEVER COMMIT - BIG FOUR
+# NEVER COMMIT - BIG FOUR - AMEN
+# ============================================================
+# Ce fichier bloque les secrets, cles, tokens, dumps, venv,
+# builds et caches. Si un fichier apparait dans git status
+# alors qu'il est liste ici, NE PAS faire git add dessus.
+# Signaler, supprimer du suivi, jamais forcer avec -f.
+# ============================================================
+
+# --- SECRETS - JAMAIS COMMIT - REGLE ABSOLUE ---
+.env
+.env.*
+.env.local
+.env.bak*
+.env.backup*
+*.env
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+.key-test.txt
+.key-test*
+collect-secrets.ps1
+*collect*secret*
+*secret*.ps1
+*secret*.json
+sonde-*.json
+sonde-ollama.json
+amen-collect-*.json
+amen-collect-*.txt
+diag-cle*.ps1
+*.bak
+*.bak-*
+*.old
+*.orig
+*.swp
+*.tmp
+
+# --- PYTHON / VENV ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# --- NODE / BUILD ---
 node_modules/
 amen-web/node_modules/
 dist/
-qdrant_storage/
-.vercel/
-.netlify/
-.env.local
-.env
+amen-web/dist/
+frontend/dist/
+build/
 *.tsbuildinfo
 vite.config.d.ts
 vite.config.js
 vite.config.d.ts.map
 vite.config.js.map
-supabase/.temp/
-backend/functions/
 
-# Doublons
+# --- FRONT / MAPS ---
+frontend/src/*.map
+frontend/src/**/*.map
+*.map
+
+# --- DEPLOIEMENT / CACHES ---
+.vercel/
+.netlify/
+qdrant_storage/
+supabase/.temp/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- DOUBLONS / FICHIERS DE TRAVAIL ---
 *.bat.txt
 *FINAL_MASTER*
 *FIX_POWERSHELL*
 MASTER_CD_*
-frontend/src/*.map
-frontend/src/**/*.map
-amen-web/dist/
-dist/
+*.log
+*.csv.bak
+
+# --- JAMAIS IGNORER - FICHIERS DE TRAVAIL VERSIONNES ---
+# Ces fichiers DOIVENT rester versionnes. Ne pas les ajouter ici :
+# .github/workflows/*.yml
+# supabase/functions/**/*
+# reports/**/*
+# *.ps1 (sauf ceux listes en SECRETS ci-dessus)
+# *.py, *.sql, *.md
+# .gitignore lui-meme
