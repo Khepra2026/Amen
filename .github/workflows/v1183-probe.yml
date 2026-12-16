@@ -1,0 +1,31 @@
+name: V1183-Probe-Trigger
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe supervision (lecture seule + 1 ligne PROBE)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          echo "Heure UTC : $(date -u '+%Y-%m-%d %H:%M:%S')"
+          curl -s -X GET "$SUPABASE_URL/rest/v1/amen_dispatch_log?select=status&order=created_at.desc&limit=5" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY"
+          echo ""
+          curl -s -X POST "$SUPABASE_URL/rest/v1/amen_dispatch_log" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=representation" \
+            -d '{"run_key":"v1183-probe-'"$(date -u +%Y%m%d%H%M%S)"'","agent_name":"probe","status":"PROBE_OPERATOR","payload":{"source":"github-actions","phase":"V1183"}}'
+          echo ""
+          curl -s -X GET "$SUPABASE_URL/rest/v1/amen_dispatch_log?select=status,created_at&order=created_at.desc&limit=3" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY"
