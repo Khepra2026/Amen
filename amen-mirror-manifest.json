@@ -1,13 +1,13 @@
 {
   "schema": "amen-mirror-manifest/v1",
-  "generated_at": "2026-12-17T21:18:05Z",
+  "generated_at": "2026-12-18T08:18:04Z",
   "source": "supabase-amen:beoesuvrsblkucwtnppp",
   "chunks_total": 2683,
   "chunks_embedded_mxbai": 2683,
   "db_size_mb": 380,
   "last_publication_id": 23,
   "last_publication_slug": "article-iboga-initiation-bwiti",
-  "task_queue_rows": 34,
+  "task_queue_rows": 37,
   "traditions_present": 24,
   "snapshot_url": "https://khepra2026.github.io/Amen/option-b-snapshot-V1460.zip"
 }
