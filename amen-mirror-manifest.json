@@ -1,10 +1,10 @@
 {
   "schema": "amen-mirror-manifest/v1",
-  "generated_at": "2026-12-22T14:18:06Z",
+  "generated_at": "2026-12-22T15:18:06Z",
   "source": "supabase-amen:beoesuvrsblkucwtnppp",
   "chunks_total": 2683,
   "chunks_embedded_mxbai": 2683,
-  "db_size_mb": 322,
+  "db_size_mb": 342,
   "last_publication_id": 23,
   "last_publication_slug": "article-iboga-initiation-bwiti",
   "task_queue_rows": 37,
