@@ -1,13 +1,13 @@
 {
   "schema": "amen-mirror-manifest/v1",
-  "generated_at": "2026-12-27T10:18:05Z",
+  "generated_at": "2026-12-28T09:18:11Z",
   "source": "supabase-amen:beoesuvrsblkucwtnppp",
-  "chunks_total": 2683,
-  "chunks_embedded_mxbai": 2683,
-  "db_size_mb": 453,
-  "last_publication_id": 23,
-  "last_publication_slug": "article-iboga-initiation-bwiti",
-  "task_queue_rows": 37,
-  "traditions_present": 25,
+  "chunks_total": 0,
+  "chunks_embedded_mxbai": 0,
+  "db_size_mb": 0,
+  "last_publication_id": 0,
+  "last_publication_slug": null,
+  "task_queue_rows": 0,
+  "traditions_present": 0,
   "snapshot_url": "https://khepra2026.github.io/Amen/option-b-snapshot-V1460.zip"
 }
